@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Updated title for Building Visions targeting CEOs/Business Owners -->
+    <title>Building Visions | Strategic Support for CEOs & Business Owners</title>
+    <!-- Tailwind CSS CDN for utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN for scalable vector icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <!-- Google Fonts for custom typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS variables for vibrant brand identity - NOW RED/MAROON */
+        :root {
+            --primary-red: #8B0000; /* Dark Red */
+            --primary-red-dark: #6A0000; /* Deeper Red for hover states */
+            --primary-red-light: #FFCDD2; /* Light Red for backgrounds */
+            --primary-red-ultra-light: #FFF3F4; /* Ultra light red */
+            --accent-gradient: linear-gradient(135deg, #B71C1C, #E57373); /* Dynamic red gradient */
+            --accent-gradient-hover: linear-gradient(135deg, #A10000, #B71C1C); /* Hover gradient */
+            --neutral-dark: #413f3f; /* Rich dark gray */
+            --neutral-medium: #7e7b7b; /* Medium gray */
+            --neutral-light: #c4c2c2; /* Light gray */
+            --neutral-ultra-light: #F7FAFC; /* Background color */
+            --success-color: #B71C1C; /* Red for success states */
+            --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-strong: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        /* Typography system with better hierarchy */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-ultra-light);
+            color: var(--neutral-dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scrolling on mobile */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--neutral-dark);
+            line-height: 1.2;
+        }
+        /* Optimized typography hierarchy - Adjusted font sizes for H1 and H2 */
+        h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; }
+        h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; }
+        /* Modern button system with better visual impact */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3); /* Adjusted shadow color */
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform: perspective(1px) translateZ(0);
+        }
+        .btn-primary:hover {
+            background: var(--accent-gradient-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.4); /* Adjusted shadow color */
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            background-color: white;
+            color: var(--neutral-medium);
+            border: 2px solid #E2E8F0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary-red); /* Changed to red */
+            color: var(--primary-red); /* Changed to red */
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 0, 0, 0.2); /* Adjusted shadow color */
+        }
+        /* Urgent CTA styling */
+        .btn-urgent {
+            position: relative;
+            animation: pulse-urgent 2s infinite;
+            background: linear-gradient(135deg, #E57373, #B71C1C, #A10000); /* Red gradient */
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite, pulse-urgent 2s infinite;
+        }
+        @keyframes pulse-urgent {
+            0%, 100% {
+                box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3); /* Adjusted shadow color */
+                opacity: 1; /* Ensure opacity is reset */
+                transform: scale(1); /* Re-added for pulsing effect */
+            }
+            50% {
+                box-shadow: 0 12px 40px rgba(139, 0, 0, 0.5); /* Adjusted shadow color */
+                opacity: 0.8; /* Subtle opacity change */
+                transform: scale(1.05); /* Re-added for pulsing effect */
+            }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Card system with better visual hierarchy */
+        .card-enhanced {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem; /* Adjusted from 2.5rem */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid #F1F5F9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--accent-gradient); /* Red gradient */
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .card-enhanced:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+        }
+        .card-enhanced:hover::before {
+            transform: scaleX(1);
+        }
+        /* Hero section with dramatic visual impact */
+        .hero-enhanced {
+            background: linear-gradient(135deg, var(--primary-red-ultra-light) 0%, white 50%, #F0F9FF 100%); /* Red background */
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0; /* Adjusted from 6rem */
+        }
+        .hero-enhanced::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 60%;
+            height: 180%;
+            background: radial-gradient(circle, var(--primary-red-light), transparent 70%); /* Red radial gradient */
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: heroFloat 8s ease-in-out infinite;
+        }
+        .hero-enhanced::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 80%;
+            height: 120%;
+            background: radial-gradient(circle, #E3F2FD, transparent 60%);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: heroFloat 10s ease-in-out infinite reverse;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(2deg) scale(1.05); }
+            66% { transform: translateY(20px) rotate(-1deg) scale(0.98); }
+        }
+        /* Value proposition highlighting */
+        .value-highlight {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-red-dark)); /* Red gradient */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            display: inline-block;
+            position: relative;
+        }
+        .value-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient); /* Red gradient */
+            border-radius: 2px;
+            opacity: 0.3;
+        }
+        /* Social proof styling */
+        .social-proof-banner {
+            background: linear-gradient(135deg, #A10000, #B71C1C); /* Red gradient */
+            color: white;
+            padding: 0.75rem 0; /* Adjusted from 1rem */
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.3);
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem; /* Adjusted from 2rem */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border-left: 4px solid var(--primary-red); /* Changed to red */
+            flex-shrink: 0; /* Important for carousel */
+            min-width: 80%; /* On small screens, nearly full width */
+            width: 80%; /* fallback */
+        }
+        /* Responsive card widths for infinite scroll */
+        @media (min-width: 768px) { /* md breakpoint */
+            .testimonial-card {
+                min-width: calc((100% / 2) - 0.75rem); /* Two cards per view with gap (gap-6 = 1.5rem = 24px, so 0.75rem on each side) */
+                width: calc((100% / 2) - 0.75rem);
+            }
+        }
+        @media (min-width: 1024px) { /* lg breakpoint */
+            .testimonial-card {
+                min-width: calc((100% / 3) - 1rem); /* Three cards per view with gap (gap-6 = 1.5rem, approx 1rem per side) */
+                width: calc((100% / 3) - 1rem);
+            }
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 15px; /* Adjusted from 20px */
+            font-size: 3rem; /* Adjusted from 4rem */
+            color: var(--primary-red); /* Changed to red */
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+        /* Results showcase styling */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Default to 2 columns on small screens */
+            gap: 1rem; /* Adjusted from 2rem */
+            margin: 2rem 0; /* Adjusted from 3rem */
+            align-items: stretch; /* Ensures cards stretch to equal height */
+            justify-content: center; /* Center items in the grid */
+        }
+        @media (min-width: 768px) { /* md breakpoint */
+            .results-grid {
+                grid-template-columns: repeat(4, 1fr); /* 4 columns on larger screens */
+                gap: 1.5rem; /* Slightly more gap on larger screens */
+            }
+        }
+        .result-stat {
+            text-align: center;
+            padding: 1rem; /* Adjusted from 2rem */
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex; /* Added flexbox for internal centering */
+            flex-direction: column; /* Stack content vertically */
+            justify-content: center; /* Center content vertically */
+            align-items: center;    /* Center content horizontally */
+            height: 130px; /* Enforce uniform height */
+            /* Added for width uniformity within grid items */
+            min-width: 0; /* Allows the grid item to shrink as needed */
+            width: 100%; /* Ensures it takes the full width of its grid cell */
+        }
+        .result-stat:hover {
+            transform: translateY(-8px);
+        }
+        .result-number {
+            font-size: 2.5rem; /* Adjusted from 3rem */
+            font-weight: 900;
+            background: var(--accent-gradient); /* Red gradient */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.25rem; /* Adjusted from 0.5rem */
+        }
+        .result-label {
+            font-size: 0.8rem; /* Adjusted from 0.9rem */
+            font-weight: 600;
+            color: var(--neutral-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        /* Animation system */
+        .animate-fade-up {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-fade-up:not(.in-view) {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .animate-fade-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-scale-in {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-scale-in:not(.in-view) {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .animate-scale-in.in-view {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* Section styling */
+        .section-enhanced {
+            padding: 4rem 0; /* Adjusted from 6rem */
+        }
+        .section-title {
+            font-size: clamp(2.2rem, 3.5vw, 3rem); /* Adjusted for smaller size */
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1.25rem; /* Adjusted from 1.5rem */
+            background: linear-gradient(135deg, var(--neutral-dark), var(--primary-red)); /* Red gradient */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            font-size: 1.1rem; /* Adjusted from 1.3rem */
+            color: var(--neutral-medium);
+            text-align: center;
+            max-width: 600px; /* Adjusted from 700px */
+            margin: 0 auto 3rem; /* Adjusted from 4rem */
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        /* Banner animation with urgency */
+        .scrolling-banner {
+            overflow: hidden;
+            background: var(--primary-red); /* Red */
+            color: white;
+            padding: 1rem 0; /* Adjusted from 1.25rem */
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-red), #E57373); /* Red gradient */
+        }
+        .scrolling-banner::before,
+        .scrolling-banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px; /* Adjusted from 120px */
+            height: 100%;
+            z-index: 2;
+        }
+        .scrolling-banner::before {
+            left: 0;
+            background: linear-gradient(to right, var(--primary-red), transparent); /* Red gradient */
+        }
+        .scrolling-banner::after {
+            right: 0;
+            background: linear-gradient(to left, var(--primary-red), transparent); /* Red gradient */
+        }
+        .banner-content {
+            display: flex;
+            animation: scroll-left 10s linear infinite; /* Adjusted from 20s to 10s for faster speed */
+            font-weight: 800;
+            font-size: 1.2rem; /* Adjusted from 1.5rem */
+            letter-spacing: 0.1em;
+        }
+        .banner-text {
+            margin-right: 3rem; /* Adjusted from 4rem */
+            white-space: nowrap;
+        }
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        /* Urgency indicators */
+        .urgency-indicator {
+            background: linear-gradient(135deg, #FF4444, #FF6B6B);
+            color: white;
+            padding: 0.4rem 0.8rem; /* Adjusted from 0.5rem 1rem */
+            border-radius: 20px;
+            font-size: 0.8rem; /* Adjusted from 0.85rem */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: urgency-pulse 2s infinite;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        /* Re-added transform properties for visual pulse */
+        @keyframes urgency-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .section-enhanced {
+                padding: 3rem 0; /* Adjusted from 4rem */
+            }
+            .hero-enhanced {
+                padding: 3rem 0; /* Adjusted from 4rem */
+            }
+            .btn-primary {
+                padding: 0.8rem 2rem; /* Adjusted from 1rem 2.5rem */
+                font-size: 0.9rem; /* Adjusted from 1rem */
+            }
+            .card-enhanced {
+                padding: 1.5rem; /* Adjusted from 2rem */
+            }
+        }
+        /* Specific mobile adjustments for header branding */
+        @media (max-width: 640px) { /* Small screens and below */
+            .mobile-tagline {
+                font-size: 0.625rem; /* text-xxs */
+                display: block; /* Force new line */
+                line-height: 1.2;
+                margin-left: 0 !important; /* Remove ml on small screens */
+            }
+            header .flex-shrink-0 a .text-2xl { /* Target the main name specifically */
+                font-size: 1.5rem; /* Adjusted for mobile view */
+            }
+        }
+        /* Visual elements */
+        .accent-dot {
+            width: 8px; /* Adjusted from 10px */
+            height: 8px; /* Adjusted from 10px */
+            background: var(--primary-red); /* Changed to red */
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 0.75rem; /* Adjusted from 0 1rem */
+            animation: dot-pulse 2s infinite;
+        }
+        @keyframes dot-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+        .divider-enhanced {
+            height: 1px; /* Adjusted from 2px */
+            background: linear-gradient(to right, transparent, var(--primary-red), transparent); /* Red gradient */
+            margin: 3rem 0; /* Adjusted from 4rem */
+        }
+        /* Icon styling */
+        .icon-enhanced {
+            background: linear-gradient(135deg, var(--primary-red-light), var(--primary-red-ultra-light)); /* Red gradient */
+            border-radius: 20px; /* Adjusted from 24px */
+            padding: 0.75rem; /* Adjusted from 1rem */ /* Further reduced padding */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem; /* Adjusted from 1rem */ /* Further reduced margin */
+            transition: all 0.3s ease;
+        }
+        .icon-enhanced:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .icon-enhanced i {
+            color: var(--primary-red); /* Changed to red */
+            width: 1.5rem; /* Adjusted from 1.75rem */ /* Further reduced icon size */
+            height: 1.5rem; /* Adjusted from 1.75rem */ /* Further reduced icon size */
+        }
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 1.5rem; /* Adjusted from 2rem */
+            right: 1.5rem; /* Adjusted from 2rem */
+            z-index: 1000;
+            padding: 1rem 1.5rem; /* Adjusted from 1.25rem 2rem */
+            border-radius: 50px;
+            font-weight: 700;
+            background: var(--accent-gradient); /* Red gradient */
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4); /* Adjusted shadow color */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; /* Adjusted from 0.75rem */
+            animation: floating-bounce 3s ease-in-out infinite;
+        }
+        .floating-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: var(--accent-gradient-hover); /* Red gradient */
+            box-shadow: 0 15px 45px rgba(139, 0, 0, 0.5); /* Adjusted shadow color */
+        }
+        @keyframes floating-bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); } /* Adjusted from -10px */
+        }
+        /* Contact Form Enhanced Styling */
+        .contact-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem; /* Adjusted from 3rem */
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1); /* Adjusted from 20px 60px */
+            border: 1px solid #F1F5F9;
+        }
+        .contact-form .form-group {
+            margin-bottom: 1rem; /* Adjusted from 1.5rem */
+        }
+        .contact-form label {
+            display: block;
+            color: var(--neutral-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem; /* Adjusted from 0.75rem */
+            font-size: 0.9rem; /* Adjusted from 1rem */
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem; /* Adjusted from 1rem 1.25rem */
+            border: 2px solid #E2E8F0;
+            border-radius: 10px; /* Adjusted from 12px */
+            font-size: 0.9rem; /* Adjusted from 1rem */
+            color: var(--neutral-dark);
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-red); /* Changed to red */
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2); /* Adjusted shadow color */
+            transform: translateY(-1px); /* Adjusted from -2px */
+        }
+        .contact-form textarea {
+            min-height: 100px; /* Adjusted from 140px */
+            resize: vertical;
+        }
+        /* Success message styling */
+        .success-message {
+            background: linear-gradient(135deg, #B71C1C, #A10000);
+            color: white;
+            padding: 0.8rem; /* Adjusted from 1rem */
+            border-radius: 10px; /* Adjusted from 12px */
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        /* Infinite Carousel specific styles */
+        #testimonial-carousel-wrapper {
+            position: relative;
+            overflow: hidden; /* Hide scrollbars */
+            width: 100%;
+            padding: 0.5rem 0; /* Adjusted from 1rem */
+        }
+        #testimonial-carousel-track {
+            display: flex;
+            gap: 0.75rem; /* Adjusted from 1rem (gap-3 instead of gap-4) */
+            animation: scroll-x linear infinite var(--animation-duration);
+            /* Add this to enable GPU acceleration for smoother animation */
+            will-change: transform;
+        }
+        #testimonial-carousel-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-x {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Portfolio Carousel Specific Styles */
+        .portfolio-carousel {
+            position: relative;
+            max-width: 900px; /* Adjust as needed */
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: var(--shadow-strong);
+        }
+
+        .portfolio-carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .portfolio-slide {
+            position: relative; /* Needed for absolute positioning of blurred-bg-image */
+            min-width: 100%;
+            box-sizing: border-box;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden; /* Hide overflow from blurred image */
+        }
+
+        .blurred-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            filter: blur(20px); /* Adjust blur strength as needed */
+            opacity: 0.5; /* Adjust opacity as needed */
+            background-size: cover;
+            background-position: center;
+            z-index: 1; /* Ensure it's behind the main content */
+            pointer-events: none; /* Allows clicks to pass through to elements below */
+        }
+        .portfolio-slide img {
+            position: relative; /* Bring main image to front */
+            z-index: 2; /* Ensure it's above the blurred background */
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            object-fit: contain; /* Ensures the entire image is visible within the bounds */
+            max-height: 500px; /* Limit height to prevent overly tall images */
+        }
+
+        .portfolio-slide-info {
+            position: relative; /* Bring info to front */
+            z-index: 2;
+            text-align: center;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.8); /* Slightly opaque background for readability */
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .portfolio-slide-info h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-red); /* Changed to red */
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-slide-info p {
+            color: var(--neutral-medium);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .portfolio-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            padding: 1rem;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: var(--shadow-soft);
+            transition: background 0.3s ease;
+        }
+
+        .portfolio-nav-btn:hover {
+            background: white;
+        }
+
+        .portfolio-nav-btn i {
+            color: var(--primary-red); /* Changed to red */
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .portfolio-nav-btn.prev {
+            left: 1rem;
+        }
+
+        .portfolio-nav-btn.next {
+            right: 1rem;
+        }
+
+        .portfolio-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 0.75rem;
+        }
+
+        .portfolio-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-red-light); /* Changed to red */
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .portfolio-dot.active {
+            background-color: var(--primary-red); /* Changed to red */
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-carousel {
+                padding: 0;
+            }
+            .portfolio-slide {
+                padding: 1rem;
+            }
+            .portfolio-slide-info h3 {
+                font-size: 1.25rem;
+            }
+            .portfolio-slide-info p {
+                font-size: 0.875rem;
+            }
+            .portfolio-nav-btn {
+                padding: 0.75rem;
+            }
+            .portfolio-nav-btn i {
+                width: 1.2rem;
+                height: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENHANCED: Header with improved styling and urgency -->
+    <header class="bg-white/95 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-100">
+        <!-- Social Proof Banner -->
+        <div class="social-proof-banner text-sm">
+            <div class="flex items-center justify-center gap-2">
+                <i data-lucide="check-circle" class="h-4 w-4"></i>
+                <span>✨ Trusted by Visionary CEOs & Business Owners!</span>
+                <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+            </div>
+        </div>
+
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-end h-20"> <!-- Changed justify-between to justify-end -->
+                <div class="flex-shrink-0 mr-auto"> <!-- Kept mr-auto to push logo left -->
+                    <a href="#" class="text-2xl font-bold flex flex-col sm:flex-row items-end sm:items-baseline">
+                        <!-- Updated logo source to the provided image_6e241c.png and increased size -->
+                        <img src="https://ik.imagekit.io/ewoioxq0g/Building%20Visions/Building%20Vision.png" alt="Building Visions Logo" class="h-26 sm:h-28 w-auto mr-2" onerror="this.onerror=null; this.src='https://placehold.co/120x40/8B0000/ffffff?text=BV';">
+                        <!-- Removed the text "BUILDING VISIONS | Virtual Assistant Services" as the logo image already contains it -->
+                    </a>
+                </div>
+<nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold flex flex-col sm:flex-row items-start sm:items-baseline">
+                        <span style="color: var(--primary-red);" class="text-2xl sm:text-2xl md:text-2xl lg:text-2xl">Building Visions</span>
+                        <span class="text-gray-700 text-xs sm:text-sm md:text-base lg:text-lg leading-tight sm:leading-normal">| VA Services</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex ml-auto"> <!-- Added ml-auto here to push nav right -->
+                    <div class="flex items-baseline space-x-8"> 
+                        <a href="#services" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">How We Empower</a>
+                        <a href="#portfolio" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Our Solutions</a>
+                        <a href="#about" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">About Us</a>
+                        <a href="#results" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Our Impact</a>
+                        <a href="#testimonials" class="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors">Client Success</a>
+                        <!-- Existing CTA, now explicitly "Contact Us" -->
+                        <a href="#contact" class="btn-primary text-sm px-6 py-2">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-gray-900 p-2 rounded-md focus:outline-none cursor-pointer">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="space-y-2">
+                    <a href="#services" class="block text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium">How We Empower</a>
+                    <a href="#portfolio" class="block text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium">Our Solutions</a>
+                    <a href="#about" class="block text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium">About Us</a>
+                    <a href="#results" class="block text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium">Our Impact</a>
+                    <a href="#testimonials" class="block text-gray-600 hover:text-gray-900 px-3 py-2 text-base font-medium">Client Success</a>
+                    <a href="#contact" class="btn-primary text-sm px-6 py-2">Contact Us</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with dramatic impact and stronger value proposition for CEOs -->
+        <section class="hero-enhanced">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="animate-fade-up relative z-10">
+                        <div class="inline-flex items-center bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-red-200">
+                            <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                            <span class="text-sm font-medium text-gray-700">🚀 Accelerating Business Growth!</span>
+                        </div>
+                        <h1 class="mb-6 font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center lg:text-left">
+                            Focus on Vision. <span style="color: var(--primary-red);">We'll Handle the Execution.</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8 leading-relaxed font-medium text-center lg:text-left">
+                            Building Visions provides elite virtual assistant services, empowering busy CEOs and business owners to offload operational burdens, optimize workflows, and amplify their strategic impact. Reclaim your valuable time, scale your enterprise, and achieve <strong class="value-highlight">unprecedented growth.</strong>
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 mb-8 justify-center lg:justify-start">
+                            <a href="#contact" class="btn-primary btn-urgent">
+                                <i data-lucide="calendar" class="mr-2 h-5 w-5"></i>
+                                Book Your Free Strategy Session!
+                            </a>
+                            <a href="#results" class="btn-secondary relative z-20">
+                                <i data-lucide="trending-up" class="mr-2 h-4 w-4"></i>
+                                See Our Impact & Results
+                            </a>
+                        </div>
+                        <!-- Credibility indicators -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <i data-lucide="check-circle" class="h-4 w-4 mr-2 text-red-500"></i>
+                                <span class="text-gray-600">Strategic Operational Support</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <i data-lucide="check-circle" class="h-4 w-4 mr-2 text-red-500"></i>
+                                <span class="text-gray-600">Executive & Administrative Mastery</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <i data-lucide="check-circle" class="h-4 w-4 mr-2 text-red-500"></i>
+                                <span class="text-gray-600">Data-Driven Growth Strategies</span>
+                            </div>
+                        </div>
+                        <!-- Logos for relevant tools/platforms -->
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-6 mt-6">
+                            <img src="https://placehold.co/80x30/B71C1C/ffffff?text=Asana" alt="Asana Logo" class="h-8 w-auto rounded-full shadow-md">
+                            <img src="https://placehold.co/80x30/0077B5/ffffff?text=Salesforce" alt="Salesforce Logo" class="h-8 w-auto rounded-full shadow-md">
+                            <img src="https://placehold.co/80x30/FF6F00/ffffff?text=HubSpot" alt="HubSpot Logo" class="h-8 w-auto rounded-full shadow-md">
+                        </div>
+                    </div>
+
+                    <!-- Image Section -->
+                    <div class="animate-scale-in relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-200 to-blue-200 rounded-3xl transform rotate-3 opacity-60"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tl from-blue-100 to-red-100 rounded-3xl transform -rotate-2 opacity-40"></div>
+                        <img
+                            src="https://placehold.co/600x400/8B0000/ffffff?text=CEO+Working+Strategically"
+                            alt="Building Visions - Strategic Partner for CEOs & Business Owners"
+                            class="relative rounded-3xl shadow-2xl w-full h-auto object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/8B0000/ffffff?text=Building+Visions';"
+                        >
+                        <!-- Floating testimonial preview -->
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl border border-gray-100 max-w-xs">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <div class="flex">
+                                    <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                    <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                    <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                    <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                    <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 italic">"Building Visions transformed our operations. I can finally focus on expansion, not daily tasks."</p>
+                            <p class="text-xs text-gray-500 mt-1">- John D., Tech Startup CEO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Logo Feature Section -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="section-title text-xl sm:text-2xl">Trusted Certifications & Partnerships</h2>
+                    <p class="section-subtitle text-sm sm:text-base">
+                        Our expertise is backed by industry-leading certifications and strong platform partnerships.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 lg:gap-16">
+                    <img src="https://placehold.co/150x50/8B0000/ffffff?text=META+Certified" alt="Meta Certified Logo" class="h-12 w-auto object-contain animate-scale-in">
+                    <img src="https://placehold.co/150x50/8B0000/ffffff?text=GOOGLE+Certified" alt="Google Certified Logo" class="h-12 w-auto object-contain animate-scale-in" style="animation-delay: 0.1s;">
+                    <img src="https://placehold.co/150x50/8B0000/ffffff?text=GOHIGHLEVEL+Certified" alt="Gohighlevel Certified Logo" class="h-12 w-auto object-contain animate-scale-in" style="animation-delay: 0.2s;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section - High Impact -->
+        <section id="results" class="section-enhanced bg-gradient-to-br from-gray-50 to-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Measurable Impact for Your Enterprise</h2>
+                    <p class="section-subtitle">
+                        Businesses partnering with Building Visions achieve rapid, measurable results, boosting efficiency, profitability, and strategic focus.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-4 justify-items-center">
+                    <div class="result-stat animate-fade-up">
+                        <span class="result-number" data-final-value="20+">0</span>
+                        <span class="result-label">Strategic Hours Gained Weekly</span>
+                    </div>
+                    <div class="result-stat animate-fade-up">
+                        <span class="result-number" data-final-value="25%">0</span>
+                        <span class="result-label">Operational Efficiency Boost</span>
+                    </div>
+                    <div class="result-stat animate-fade-up">
+                        <span class="result-number" data-final-value="15%">0</span>
+                        <span class="result-label">Revenue Growth Acceleration</span>
+                    </div>
+                    <div class="result-stat animate-fade-up">
+                        <span class="result-number" data-final-value="90">0</span>
+                        <span class="result-label">Day Project Launch Speed</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#testimonials" class="btn-secondary">
+                        <i data-lucide="arrow-right" class="mr-2 h-4 w-4"></i>
+                        Explore Client Success Stories
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scrolling Banner with stronger messaging -->
+        <div class="scrolling-banner">
+            <div class="banner-content">
+                <span class="banner-text">⚡ RECLAIM YOUR TIME FOR STRATEGY</span>
+                <span class="banner-text">🚀 ACCELERATE BUSINESS GROWTH</span>
+                <span class="banner-text">✨ OPTIMIZE YOUR OPERATIONS</span>
+                <span class="banner-text">📈 ATTRACT HIGH-VALUE CLIENTS</span>
+                <span class="banner-text">💎 ELITE EXECUTIVE SUPPORT</span>
+                <span class="banner-text">🎯 STREAMLINE DAILY WORKFLOWS</span>
+                <span class="banner-text">⚡ RECLAIM YOUR TIME FOR STRATEGY</span>
+                <span class="banner-text">🚀 ACCELERATE BUSINESS GROWTH</span>
+                <span class="banner-text">✨ OPTIMIZE YOUR OPERATIONS</span>
+                <span class="banner-text">📈 ATTRACT HIGH-VALUE CLIENTS</span>
+            </div>
+        </div>
+
+        <!-- Problem Section with stronger emotional impact -->
+        <section id="problem" class="section-enhanced bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Is Your Vision Limited by Operational Overload?</h2>
+                    <p class="section-subtitle">
+                        As a CEO or business owner, your focus should be on growth and innovation, not drowning in administrative tasks. Let us empower your leadership.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                        <div class="icon-enhanced" style="padding: 0.4rem; margin-bottom: 0.4rem;">
+                            <i data-lucide="clock" class="h-5 w-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold mb-2 text-red-600">Time Drain: Administrative Bottlenecks</h3>
+                        <p class="text-xs text-gray-600 mb-2">
+                            Hours spent on routine emails, scheduling, data entry, and coordination prevent you from focusing on <strong class="text-red-700">high-level strategic initiatives.</strong>
+                        </p>
+                        <div class="text-xs text-red-500 font-semibold">
+                            💰 Cost: Stagnant growth & missed opportunities
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                        <div class="icon-enhanced" style="padding: 0.4rem; margin-bottom: 0.4rem;">
+                            <i data-lucide="bar-chart-2" class="h-5 w-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold mb-2 text-red-600">Inefficient Operations & Scalability Issues</h3>
+                        <p class="text-xs text-gray-600 mb-2">
+                            Lack of optimized systems and processes leads to inefficiencies, hindering your ability to <strong class="text-red-700">scale your business effectively.</strong>
+                        </p>
+                        <div class="text-xs text-red-500 font-semibold">
+                            📉 Result: Limited capacity & reduced profitability
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                        <div class="icon-enhanced" style="padding: 0.4rem; margin-bottom: 0.4rem;">
+                            <i data-lucide="zap-off" class="h-5 w-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold mb-2 text-red-600">Strategic Focus Dilution & Burnout</h3>
+                        <p class="text-xs text-gray-600 mb-2">
+                            Juggling daily operations, team management, and strategic planning leads to exhaustion, preventing you from delivering your <strong class="text-red-700">best leadership and vision.</strong>
+                        </p>
+                        <div class="text-xs text-red-500 font-semibold">
+                            🔥 Warning: Decreased innovation & leadership effectiveness
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#contact" class="btn-primary btn-urgent">
+                        <i data-lucide="arrow-right" class="mr-2 h-5 w-5"></i>
+                        Reclaim Your Focus & Drive - Schedule Your Free Call
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section with better value proposition for CEOs -->
+        <section id="services" class="section-enhanced">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Strategic Support Designed for Visionary Leaders</h2>
+                    <p class="section-subtitle">
+                        We offer comprehensive virtual assistant services to streamline your business operations, enhance your market presence, and free you to focus on your core strategic objectives.
+                    </p>
+                </div>
+
+                <!-- Category 1: Executive & Operational Excellence -->
+                <div class="bg-white rounded-3xl p-6 shadow-xl border border-red-100 mb-12 animate-fade-up">
+                    <h3 class="text-2xl font-bold mb-3 text-center text-gray-800">Executive & Operational Excellence</h3>
+                    <p class="text-base text-gray-600 mb-6 text-center font-medium">Seamless Operations, Enhanced Productivity & Dedicated Executive Support</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="briefcase" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">High-Level Executive Assistance</h3>
+                            <p class="text-xs text-gray-600 mb-3">Comprehensive support for your daily executive needs, including calendar management, email correspondence, and travel arrangements.</p>
+                            <div class="text-xs text-red-600 font-semibold">✨ Optimize your executive bandwidth.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="projector" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Project Management & Coordination</h3>
+                            <p class="text-xs text-gray-600 mb-3">Oversee and coordinate projects, track progress, and ensure timely completion, keeping your initiatives on track.</p>
+                            <div class="text-xs text-red-600 font-semibold">🤝 Drive projects to successful completion.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="database" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Data Management & Analysis Support</h3>
+                            <p class="text-xs text-gray-600 mb-3">Organize, input, and perform basic analysis on critical business data, providing insights for informed decision-making.</p>
+                            <div class="text-xs text-red-600 font-semibold">🚀 Leverage data for strategic insights.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="clipboard-list" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Process Documentation & Optimization</h3>
+                            <p class="text-xs text-gray-600 mb-3">Document existing workflows and identify areas for improvement to enhance operational efficiency and scalability.</p>
+                            <div class="text-xs text-red-600 font-semibold">📊 Build a more efficient business.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="users" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">HR & Team Support (Basic)</h3>
+                            <p class="text-xs text-gray-600 mb-3">Assist with basic HR tasks, onboarding new team members, and managing internal communications.</p>
+                            <div class="text-xs text-red-600 font-semibold">✅ Empower your team.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="dollar-sign" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Financial Administration Support</h3>
+                            <p class="text-xs text-gray-600 mb-3">Aid in invoicing, expense tracking, vendor payments, and basic financial record-keeping.</p>
+                            <div class="text-xs text-red-600 font-semibold">💰 Maintain financial clarity.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Market Presence & Growth Strategies -->
+                <div class="bg-white rounded-3xl p-6 shadow-xl border border-red-100 mb-12 animate-fade-up">
+                    <h3 class="text-2xl font-bold mb-3 text-center text-gray-800">Market Presence & Growth Strategies</h3>
+                    <p class="text-base text-gray-600 mb-6 text-center font-medium">Attracting Key Clients & Building Market Authority</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="share-2" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Strategic Social Media Management</h3>
+                            <p class="text-xs text-gray-600 mb-3">Develop and schedule compelling social media content to enhance brand visibility and engage your target audience.</p>
+                            <div class="text-xs text-red-600 font-semibold">📸 Amplify your brand's voice.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="mail-open" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Email Marketing & CRM Integration</h3>
+                            <p class="text-xs text-gray-600 mb-3">Manage email campaigns, nurture leads, and integrate CRM systems for seamless client communication and sales funnels.</p>
+                            <div class="text-xs text-red-600 font-semibold">📧 Nurture client relationships effectively.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="globe" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Website Content & SEO Optimization</h3>
+                            <p class="text-xs text-gray-600 mb-3">Keep your website current with fresh content, blog posts, and basic SEO to improve search rankings and attract organic traffic.</p>
+                            <div class="text-xs text-red-600 font-semibold">🌐 Enhance your digital footprint.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="lightbulb" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Market Research & Competitive Analysis</h3>
+                            <p class="text-xs text-gray-600 mb-3">Conduct research to identify market trends, competitive landscapes, and new opportunities for business expansion.</p>
+                            <div class="text-xs text-red-600 font-semibold">📈 Inform strategic decision-making.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="book-open" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Content Strategy & Development</h3>
+                            <p class="text-xs text-gray-600 mb-3">Support in outlining and developing high-value content (articles, reports, presentations) to establish your industry authority.</p>
+                            <div class="text-xs text-red-600 font-semibold">✍️ Build thought leadership.</div>
+                        </div>
+                        <div class="card-enhanced animate-fade-up" style="padding: 1.25rem;">
+                            <div class="icon-enhanced">
+                                <i data-lucide="award" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-2">Partnership & Outreach Support</h3>
+                            <p class="text-xs text-gray-600 mb-3">Identify potential strategic partners and assist with initial outreach to foster valuable business collaborations.</p>
+                            <div class="text-xs text-red-600 font-semibold">🤝 Expand your network.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#contact" class="btn-primary">
+                        <i data-lucide="trending-up" class="mr-2 h-5 w-5"></i>
+                        Let's Elevate Your Business!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Our Solutions Section (formerly My Work) -->
+        <section id="portfolio" class="section-enhanced bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Our Solutions in Action</h2>
+                    <p class="section-subtitle">
+                        See tangible examples of how Building Visions empowers business owners with streamlined operations and impactful market presence.
+                    </p>
+                </div>
+
+                <div class="portfolio-carousel">
+                    <div class="portfolio-carousel-track" id="portfolio-carousel-track">
+                        <!-- Slide 1: Executive Dashboard -->
+                        <div class="portfolio-slide">
+                            <div class="blurred-bg-image" style="background-image: url('https://placehold.co/800x450/B71C1C/ffffff?text=Executive+Dashboard');"></div>
+                            <img src="https://placehold.co/800x450/B71C1C/ffffff?text=Executive+Dashboard" alt="Executive Dashboard Sample" onerror="this.onerror=null; this.src='https://placehold.co/800x450/B71C1C/ffffff?text=Executive+Dashboard';" />
+                            <div class="portfolio-slide-info">
+                                <h3>Custom Executive Dashboard for Performance Tracking</h3>
+                                <p>Developed a comprehensive dashboard to visualize key business metrics, enabling faster, data-driven decisions for a tech startup CEO.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2: Optimized Onboarding Workflow -->
+                        <div class="portfolio-slide">
+                            <div class="blurred-bg-image" style="background-image: url('https://placehold.co/800x450/E57373/413f3f?text=Onboarding+Workflow');"></div>
+                            <img src="https://placehold.co/800x450/E57373/413f3f?text=Onboarding+Workflow" alt="Optimized Onboarding Workflow Sample" onerror="this.onerror=null; this.src='https://placehold.co/800x450/E57373/413f3f?text=Onboarding+Workflow';" />
+                            <div class="portfolio-slide-info">
+                                <h3>Streamlined Client Onboarding Workflow</h3>
+                                <p>Implemented an automated onboarding process for a consulting firm, reducing setup time by 40% and enhancing client experience.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3: Digital Marketing Campaign Report -->
+                        <div class="portfolio-slide">
+                            <div class="blurred-bg-image" style="background-image: url('https://placehold.co/800x450/A10000/ffffff?text=Marketing+Report');"></div>
+                            <img src="https://placehold.co/800x450/A10000/ffffff?text=Marketing+Report" alt="Digital Marketing Campaign Report Sample" onerror="this.onerror=null; this.src='https://placehold.co/800x450/A10000/ffffff?text=Marketing+Report';" />
+                            <div class="portfolio-slide-info">
+                                <h3>Comprehensive Digital Marketing Campaign Report</h3>
+                                <p>Analyzed and reported on the performance of a multi-channel marketing campaign, providing actionable insights for future strategies.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 4: Investor Pitch Deck -->
+                        <div class="portfolio-slide">
+                            <div class="blurred-bg-image" style="background-image: url('https://placehold.co/800x450/FFCDD2/413f3f?text=Pitch+Deck');"></div>
+                            <img src="https://placehold.co/800x450/FFCDD2/413f3f?text=Pitch+Deck" alt="Investor Pitch Deck Sample" onerror="this.onerror=null; this.src='https://placehold.co/800x450/FFCDD2/413f3f?text=Pitch+Deck';" />
+                            <div class="portfolio-slide-info">
+                                <h3>Refined Investor Pitch Deck & Presentation</h3>
+                                <p>Assisted a startup founder in crafting a compelling pitch deck, leading to successful funding rounds.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 5: Standard Operating Procedures (SOPs) -->
+                        <div class="portfolio-slide">
+                            <div class="blurred-bg-image" style="background-image: url('https://placehold.co/800x450/FFF3F4/333333?text=SOPs');"></div>
+                            <img src="https://placehold.co/800x450/FFF3F4/333333?text=SOPs" alt="Standard Operating Procedures Sample" onerror="this.onerror=null; this.src='https://placehold.co/800x450/FFF3F4/333333?text=SOPs';" />
+                            <div class="portfolio-slide-info">
+                                <h3>Developed & Documented Standard Operating Procedures (SOPs)</h3>
+                                <p>Created detailed SOPs for key business functions, ensuring consistency and efficiency across a growing team.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Navigation Buttons -->
+                    <button class="portfolio-nav-btn prev" id="portfolio-prev-btn">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="portfolio-nav-btn next" id="portfolio-next-btn">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                    <!-- Pagination Dots -->
+                    <div class="portfolio-dots" id="portfolio-dots">
+                        <!-- Dots will be dynamically generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section with stronger positioning for business owners -->
+        <section id="about" class="section-enhanced bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="animate-fade-up">
+                        <div class="inline-flex items-center bg-red-100 rounded-full px-4 py-2 mb-6">
+                            <span class="text-sm font-semibold text-red-700">👋 Meet Your Strategic Business Partner</span>
+                        </div>
+                        <h2 class="section-title text-left">Why Leading Businesses Choose Building Visions</h2>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            At Building Visions, we understand the immense pressure on CEOs and business owners. Our expertise lies in providing high-level virtual assistance that goes beyond administrative tasks. We empower you to delegate effectively, optimize your operations, and focus on the strategic initiatives that truly drive your company forward.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start justify-center md:justify-start">
+                                <div class="w-6 h-6 bg-red-500 rounded-full mr-4 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="h-3 w-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-gray-800">Deep Business Acumen:</span>
+                                    <span class="text-gray-700 ml-1">Familiar with the complexities of business operations, market dynamics, and growth strategies.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start justify-center md:justify-start">
+                                <div class="w-6 h-6 bg-red-500 rounded-full mr-4 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="h-3 w-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-gray-800">Operational Efficiency Architects:</span>
+                                    <span class="text-gray-700 ml-1">We design and implement systems that streamline your workflows and boost productivity.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start justify-center md:justify-start">
+                                <div class="w-6 h-6 bg-red-500 rounded-full mr-4 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="h-3 w-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-gray-800">Results-Oriented Support:</span>
+                                    <span class="text-gray-700 ml-1">Focused on delivering measurable improvements in your business's efficiency and growth.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start justify-center md:justify-start">
+                                <div class="w-6 h-6 bg-red-500 rounded-full mr-4 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="h-3 w-3 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-gray-800">Global Accessibility, Seamless Collaboration:</span>
+                                    <span class="text-gray-700 ml-1">Remote support with excellent communication, adapting to your business needs.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-red-100 mb-8">
+                            <p class="text-gray-700 italic text-lg">
+                                "Our mission is simple: to help you build a thriving business that realizes its full potential and empowers your leadership." - Building Visions
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contact" class="btn-primary">
+                                <i data-lucide="message-circle" class="mr-2 h-5 w-5"></i>
+                                Discuss Your Business Vision
+                            </a>
+                            <a href="#testimonials" class="btn-secondary">
+                                <i data-lucide="star" class="mr-2 h-4 w-4"></i>
+                                See Client Transformations
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="animate-scale-in">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-red-200 to-blue-200 rounded-3xl transform -rotate-3"></div>
+                            <div class="absolute inset-0 bg-gradient-to-tl from-blue-100 to-red-100 rounded-3xl transform rotate-2 opacity-60"></div>
+                            <img
+                                src="https://placehold.co/600x400/8B0000/ffffff?text=CEO+Strategy+Meeting"
+                                alt="Building Visions - Strategic Partner for CEOs & Business Owners"
+                                class="relative rounded-3xl shadow-2xl w-full h-auto object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x400/8B0000/ffffff?text=Building+Visions';"
+                            >
+                            <!-- Floating achievement badges -->
+                            <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-3 shadow-xl border border-gray-100">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-red-600">25%</div>
+                                    <div class="text-xs text-gray-600">Efficiency Boost</div>
+                                </div>
+                            </div>
+
+                            <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-3 shadow-xl border border-gray-100">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-red-600">20+</div>
+                                    <div class="text-xs text-gray-600">Hours Saved Weekly</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 30-Day Transformation with better visual impact for business owners -->
+        <section id="transformation" class="section-enhanced">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Your Business: 30-Day Accelerated Growth Plan</h2>
+                    <p class="section-subtitle">
+                        CEOs and business owners experience measurable improvements in their operations and strategic capacity <strong class="value-highlight">within just 30 days</strong>. Gain immediate efficiency and focus to scale your enterprise.
+                    </p>
+                </div>
+
+                <div class="relative max-w-5xl mx-auto">
+                    <!-- Enhanced timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-2 h-full bg-gradient-to-b from-red-500 via-red-400 to-red-300 rounded-full shadow-lg"></div>
+
+                    <div class="space-y-12">
+                        <!-- Phase 1 -->
+                        <div class="flex flex-col lg:flex-row items-center">
+                            <div class="w-full lg:w-1/2 lg:pr-8 text-right animate-fade-up">
+                                <div class="card-enhanced mb-4 lg:mb-0" style="padding: 1.5rem;">
+                                    <div class="mb-4">
+                                        <span class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 text-white rounded-full text-lg font-bold shadow-lg">1</span>
+                                        <h3 class="text-xl font-bold mt-3 mb-1">Phase 1: Rapid Integration & Relief (Days 1-7)</h3>
+                                        <p class="text-gray-600 text-sm leading-relaxed">
+                                            We quickly integrate into your existing workflows, taking over urgent administrative tasks, scheduling, and initial project coordination. Experience significant relief and regained focus within the first week.
+                                        </p>
+                                        <div class="mt-3 text-xs">
+                                            <strong class="text-red-600">Result:</strong> <span class="text-gray-700">Gain 5-10 strategic hours weekly.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative lg:mx-6">
+                                <div class="w-7 h-7 bg-red-500 rounded-full border-3 border-white shadow-xl flex items-center justify-center">
+                                    <i data-lucide="zap" class="h-3.5 w-3.5 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="hidden lg:block w-full lg:w-1/2 lg:pl-8">
+                                <!-- Empty space for alternating layout on desktop -->
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="flex flex-col lg:flex-row items-center">
+                            <div class="hidden lg:block w-full lg:w-1/2 lg:pl-8">
+                                <!-- Empty space for alternating layout on desktop -->
+                            </div>
+                            <div class="relative lg:mx-6">
+                                <div class="w-7 h-7 bg-red-500 rounded-full border-3 border-white shadow-xl flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="h-3.5 w-3.5 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="w-full lg:w-1/2 lg:pl-8 text-left animate-fade-up">
+                                <div class="card-enhanced mt-4 lg:mt-0" style="padding: 1.5rem;">
+                                    <div class="mb-4">
+                                        <span class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 text-white rounded-full text-lg font-bold shadow-lg">2</span>
+                                        <h3 class="text-xl font-bold mt-3 mb-1">Phase 2: Operational Optimization (Days 8-25)</h3>
+                                        <p class="text-gray-600 text-sm leading-relaxed">
+                                            We proactively optimize key business processes, manage project timelines, and implement efficient data handling. Experience smoother workflows and accelerated progress toward your business goals.
+                                        </p>
+                                        <div class="mt-3 text-xs">
+                                            <strong class="text-red-600">Result:</strong> <span class="text-gray-700">Boost efficiency by 15-25%; enhance decision-making.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="flex flex-col lg:flex-row items-center">
+                            <div class="w-full lg:w-1/2 lg:pr-8 text-right animate-fade-up">
+                                <div class="card-enhanced mb-4 lg:mb-0" style="padding: 1.5rem;">
+                                    <div class="mb-4">
+                                        <span class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 text-white rounded-full text-lg font-bold shadow-lg">3</span>
+                                        <h3 class="text-xl font-bold mt-3 mb-1">Phase 3: Accelerated Growth & Impact (Day 30+)</h3>
+                                        <p class="text-gray-600 text-sm leading-relaxed">
+                                            Your business transforms into a finely tuned machine. Focus on market expansion, product development, and high-level strategic planning, knowing your operations are seamlessly managed.
+                                        </p>
+                                        <div class="mt-3 text-xs">
+                                            <strong class="text-red-600">Result:</strong> <span class="text-gray-700">Reclaim 20+ strategic hours; accelerate revenue growth.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative lg:mx-6">
+                                <div class="w-7 h-7 bg-red-500 rounded-full border-3 border-white shadow-xl flex items-center justify-center">
+                                    <i data-lucide="crown" class="h-3.5 w-3.5 text-white"></i>
+                                </div>
+                            </div>
+                            <div class="hidden lg:block w-full lg:w-1/2 lg:pl-8">
+                                <!-- Empty space for alternating layout on desktop -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16">
+                    <div class="bg-gradient-to-r from-red-50 to-blue-50 rounded-3xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Ready to Transform Your Business Operations?</h3>
+                        <p class="text-gray-600 mb-6">Join visionary leaders who have optimized their operations and scaled their impact.</p>
+                        <a href="#contact" class="btn-primary btn-urgent">
+                            <i data-lucide="rocket" class="mr-2 h-5 w-5"></i>
+                            Let's Accelerate Your Business Growth
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section with infinite scroll carousel -->
+        <section id="testimonials" class="section-enhanced bg-gray-50 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Success Stories from Visionary Clients</h2>
+                    <p class="section-subtitle">
+                        Hear how CEOs and business owners optimized their operations, dramatically boosting efficiency and achieving strategic objectives.
+                    </p>
+                </div>
+
+                <div id="testimonial-carousel-wrapper" class="relative overflow-hidden w-full py-4">
+                    <div id="testimonial-carousel-track" class="flex gap-4">
+                        <!-- Testimonial Cards - These will be cloned by JavaScript for infinite scroll -->
+                        <div class="testimonial-card">
+                            <div class="star-rating flex mb-1">
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4 italic leading-relaxed">
+                                "Building Visions completely transformed our administrative burden. I can now focus 100% on strategic planning, not daily tasks. Our business feels so much more agile."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://placehold.co/120x120/8B0000/ffffff?text=JD" alt="John D." class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.onerror=null; this.src='https://placehold.co/120x120/8B0000/ffffff?text=JD';">
+                                <cite>
+                                    <p class="font-semibold text-base">John D.</p>
+                                    <p class="text-xs text-gray-500">Tech Startup CEO</p>
+                                    <p class="text-xs text-red-600 font-semibold">Gained 20+ Strategic Hours Weekly</p>
+                                </cite>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="star-rating flex mb-1">
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4 italic leading-relaxed">
+                                "Our new product launch was seamless thanks to Building Visions. Their project management and marketing support allowed us to hit all our targets."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://placehold.co/120x120/8B0000/ffffff?text=AM" alt="Anna M." class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.onerror=null; this.src='https://placehold.co/120x120/8B0000/ffffff?text=AM';">
+                                <div>
+                                    <p class="font-semibold text-base">Anna M.</p>
+                                    <p class="text-xs text-gray-500">E-commerce Business Owner</p>
+                                    <p class="text-xs text-red-600 font-semibold">15% Revenue Growth in 3 Months</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="star-rating flex mb-1">
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4 italic leading-relaxed">
+                                "The operational streamlining Building Visions implemented saved our company countless hours. Our internal processes are smoother than ever, allowing us to take on more complex projects."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://placehold.co/120x120/1a73e8/ffffff?text=CR" alt="Carlos R." class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.onerror=null; this.src='https://placehold.co/120x120/1a73e8/ffffff?text=CR';">
+                                <div>
+                                    <p class="font-semibold text-base">Carlos R.</p>
+                                    <p class="text-xs text-gray-500">Consulting Firm Director</p>
+                                    <p class="text-xs text-red-600 font-semibold">25% Operational Efficiency Boost</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="star-rating flex mb-1">
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                                <i data-lucide="star" class="h-4 w-4 text-yellow-400 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4 italic leading-relaxed">
+                                "Building Visions helped us set up our new CRM and automate client communications. Their tech-savvy support was invaluable, allowing us to scale our client relations with confidence."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://placehold.co/120x120/34a853/ffffff?text=SP" alt="Sophia P." class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.onerror=null; this.src='https://placehold.co/120x120/34a853/ffffff?text=SP';">
+                                <div>
+                                    <p class="font-semibold text-base">Sophia P.</p>
+                                    <p class="text-xs text-gray-500">Marketing Agency Founder</p>
+                                    <p class="text-xs text-red-600 font-semibold">Seamless CRM Implementation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced CTA -->
+                <div class="text-center bg-white rounded-3xl p-8 shadow-xl border border-red-100 mt-12">
+                    <h3 class="text-2xl font-bold mb-4">Ready to Build Your Business Success Story?</h3>
+                    <p class="text-gray-600 mb-6">Your business transformation story could be next. Let's chat about making it happen.</p>
+                    <a href="#contact" class="btn-primary btn-urgent">
+                        <i data-lucide="calendar" class="mr-2 h-5 w-5"></i>
+                        Schedule Your Growth Strategy Call
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section with better user experience for business owners -->
+        <section id="faq" class="section-enhanced">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="section-title">Your Business Questions, Answered</h2>
+                    <p class="section-subtitle">
+                        Everything you need to know about partnering with Building Visions for strategic virtual assistant support.
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="card-enhanced animate-fade-up">
+                        <div class="faq-item">
+                            <button class="faq-question w-full text-left p-4 flex justify-between items-center focus:outline-none group">
+                                <span class="font-semibold text-base group-hover:text-red-600 transition-colors">How quickly can Building Visions impact my business operations?</span>
+                                <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6">
+                                <p class="text-gray-600 leading-relaxed">
+                                    Expect immediate relief within 48-72 hours! We can quickly take over urgent administrative tasks, manage your calendar, and streamline initial communications. Most clients report a significant reduction in operational burden within their first week, with full strategic optimization typically achieved by day 30-90.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up">
+                        <div class="faq-item">
+                            <button class="faq-question w-full text-left p-4 flex justify-between items-center focus:outline-none group">
+                                <span class="font-semibold text-base group-hover:text-red-600 transition-colors">What types of businesses do you support?</span>
+                                <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6">
+                                <p class="text-gray-600 leading-relaxed">
+                                    Building Visions specializes in supporting busy CEOs, entrepreneurs, and business owners across various industries. Whether you run a tech startup, a consulting firm, an e-commerce business, or a growing agency, our services are tailored to offload your operational burdens and accelerate your strategic goals.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up">
+                        <div class="faq-item">
+                            <button class="faq-question w-full text-left p-4 flex justify-between items-center focus:outline-none group">
+                                <span class="font-semibold text-base group-hover:text-red-600 transition-colors">Are you familiar with enterprise-level tools and platforms?</span>
+                                <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6">
+                                <p class="text-gray-600 leading-relaxed">
+                                    Yes, we are highly adaptable and have extensive experience with a wide range of business tools and platforms, including project management software (Asana, Trello, Jira), CRM systems (Salesforce, HubSpot, Zoho CRM), communication tools (Slack, Microsoft Teams), and various marketing automation platforms. We pride ourselves on quickly mastering any specific tools unique to your business.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up">
+                        <div class="faq-item">
+                            <button class="faq-question w-full text-left p-4 flex justify-between items-center focus:outline-none group">
+                                <span class="font-semibold text-base group-hover:text-red-600 transition-colors">What tangible results can my business expect from your partnership?</span>
+                                <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6">
+                                <p class="text-gray-600 leading-relaxed">
+                                    Based on our clients' successes, you can expect to:
+                                </p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-2 mb-4">
+                                    <li>Reclaim 15-25 hours weekly for high-level strategic planning and core business development.</li>
+                                    <li>Boost operational efficiency by 20-30% through streamlined processes and system implementation.</li>
+                                    <li>Accelerate revenue growth and market reach through enhanced digital presence and targeted marketing support.</li>
+                                    <li>Reduce administrative bottlenecks and prevent burnout, allowing you to focus on innovation and leadership.</li>
+                                    <li>Scale your business more effectively with robust support infrastructure.</li>
+                                </ul>
+                                <p class="text-gray-600">
+                                    These aren't just promises – they're the proven outcomes when businesses partner with Building Visions for strategic support.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-enhanced animate-fade-up">
+                        <div class="faq-item">
+                            <button class="faq-question w-full text-left p-4 flex justify-between items-center focus:outline-none group">
+                                <span class="font-semibold text-base group-hover:text-red-600 transition-colors">How do we get started with Building Visions?</span>
+                                <i data-lucide="chevron-down" class="h-5 w-5 text-gray-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6">
+                                <p class="text-gray-600 leading-relaxed">
+                                    It's a straightforward process designed for your convenience:
+                                </p>
+                                <ol class="list-decimal list-inside text-gray-600 space-y-2 mb-6">
+                                    <li>Book a free 30-minute strategy session to discuss your current business challenges and growth aspirations.</li>
+                                    <li>Receive a tailored proposal outlining how Building Visions can provide high-impact support for your specific needs.</li>
+                                    <li>Experience immediate operational relief and a clear path to accelerating your business growth.</li>
+                                </ol>
+                                <div class="bg-red-50 rounded-xl p-4 border border-red-200">
+                                    <p class="text-red-800 font-semibold mb-2">Ready to elevate your business?</p>
+                                    <a href="#contact" class="btn-primary inline-flex items-center">
+                                        <i data-lucide="calendar" class="mr-2 h-5 w-5"></i>
+                                        Schedule Your Free Consultation Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-enhanced hero-enhanced">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="section-title">Ready to Realize Your Business Vision?</h2>
+                        <p class="section-subtitle">
+                            Book your free 30-minute strategy session. Discover precisely how Building Visions can transform your operational challenges into swift, scalable business success and free you to lead with clarity.
+                        </p>
+                        <div class="urgency-indicator mb-8">
+                            <i data-lucide="clock" class="h-4 w-4"></i>
+                            Secure your dedicated business support!
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 items-start">
+                        <!-- Right side: Professional Card -->
+                        <div class="animate-scale-in">
+                            <div class="card-enhanced text-center">
+                                <img
+                                    src="https://placehold.co/200x200/8B0000/ffffff?text=Building+Visions+Contact"
+                                    alt="Building Visions - Strategic Partner for CEOs & Business Owners"
+                                    class="w-40 h-40 rounded-full mx-auto mb-6 object-cover shadow-xl ring-4 ring-red-100"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/200x200/8B0000/ffffff?text=Building+Visions+Contact';"
+                                >
+                                <h3 class="text-2xl font-bold mb-3">Let's Build Your Vision, Together!</h3>
+                                <p class="text-gray-600 mb-6 leading-relaxed">
+                                    We're eager to understand your unique business challenges and growth objectives. Let's strategize how Building Visions can empower you to delegate effectively, optimize your operations, and amplify your market impact. No pressure—just candid conversation and actionable strategies for a thriving enterprise.
+                                </p>
+
+                                <div class="bg-red-50 rounded-xl p-4 mb-6 border border-red-200">
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-red-600">25%</div>
+                                            <div class="text-xs text-gray-600">Efficiency Boost</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold text-red-600">20+</div>
+                                            <div class="text-xs text-gray-600">Hours Saved Weekly</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2 text-sm text-gray-500">
+                                    <p class="flex items-center justify-center">
+                                        <i data-lucide="mail" class="h-4 w-4 mr-2"></i>
+                                        villaneabe1@gmail.com <!-- Placeholder, update if different for BV -->
+                                    </p>
+                                    <p class="flex items-center justify-center">
+                                        <i data-lucide="clock" class="h-4 w-4 mr-2"></i>
+                                        Flexible Hours for Global Businesses
+                                    </p>
+                                    <p class="flex items-center justify-center">
+                                        <i data-lucide="map-pin" class="h-4 w-4 mr-2"></i>
+                                        Remote Support, Worldwide Reach
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Left side: Value Proposition & Contact Options -->
+                        <div class="animate-fade-up">
+                            <div class="bg-white rounded-3xl p-8 shadow-xl border border-red-100 mb-8">
+                                <h3 class="text-2xl font-bold mb-6 text-center">What Your Business Will Gain in a Free Call:</h3>
+
+                                <div class="space-y-6">
+                                    <div class="flex items-start">
+                                        <div class="icon-enhanced mr-4 !mb-0">
+                                            <i data-lucide="search" class="h-5 w-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">In-Depth Operational Audit</p>
+                                            <p class="text-gray-600 text-sm">Pinpoint where daily tasks hinder your strategic focus and growth.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="icon-enhanced mr-4 !mb-0">
+                                            <i data-lucide="target" class="h-5 w-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Personalized Business Optimization Playbook</p>
+                                            <p class="text-gray-600 text-sm">A custom plan to reclaim 15-25 strategic hours weekly, focusing on high-impact initiatives.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="icon-enhanced mr-4 !mb-0">
+                                            <i data-lucide="trending-up" class="h-5 w-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Your Accelerated Business Growth Roadmap</p>
+                                            <p class="text-gray-600 text-sm">A clear path to boost efficiency within 30 days and scale your market impact by optimizing processes and digital presence.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="icon-enhanced mr-4 !mb-0">
+                                            <i data-lucide="gift" class="h-5 w-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold">Exclusive Bonus: CEO's Efficiency Toolkit</p>
+                                            <p class="text-gray-600 text-sm">Your free guide on "How to Streamline Your Enterprise for Maximum Strategic Impact."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center space-y-4">
+                                <a href="https://calendly.com/villaneabe1/30min" target="_blank" class="btn-primary btn-urgent w-full justify-center text-lg py-4">
+                                    <i data-lucide="calendar" class="mr-3 h-6 w-6"></i>
+                                    Book Your FREE Business Strategy Session Now
+                                </a>
+
+                                <p class="text-sm text-gray-500">⚡ Typically books within 24-48 hours</p>
+
+                                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                                    <a href="mailto:villaneabe1@gmail.com" class="btn-secondary flex-1 justify-center">
+                                        <i data-lucide="mail" class="mr-2 h-4 w-4"></i>
+                                        Email Us
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/bea-villanea-3a2a862a9" target="_blank" class="btn-secondary flex-1 justify-center">
+                                        <i data-lucide="linkedin" class="mr-2 h-4 w-4"></i>
+                                        Connect on LinkedIn
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Additional trust signals -->
+                    <div class="text-center mt-12 pt-8 border-t border-red-200">
+                        <p class="text-gray-600 mb-4">
+                            <strong>🔒 Totally Confidential</strong> • <strong>📞 Zero Pressure</strong> • <strong>💝 Real Value, Guaranteed</strong>
+                        </p>
+                        <p class="text-sm text-gray-500 italic">
+                            "Every conversation starts with truly understanding what your business needs to thrive. We're here to empower your success." - Building Visions
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ENHANCED: Footer with better structure -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-white font-bold text-xl mb-4">Building Visions</h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Your dedicated Strategic Partner for CEOs and business owners. We streamline your operations and amplify your brand, providing you with the freedom to focus on realizing your grand vision.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/bea-villanea-3a2a862a9" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="h-5 w-5"></i>
+                        </a>
+                        <a href="mailto:villaneabe1@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="mail" class="h-5 w-5"></i>
+                        </a>
+                        <a href="https://calendly.com/villaneabe1/30min" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="calendar" class="h-5 w-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">How We Empower Businesses</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>High-Level Executive Assistance</li>
+                        <li>Project Management & Coordination</li>
+                        <li>Data Management & Analysis</li>
+                        <li>Strategic Social Media Management</li>
+                        <li>Email Marketing & CRM Integration</li>
+                        <li>Website Content & SEO Optimization</li>
+                        <li>Market Research & Competitive Analysis</li>
+                        <li>Content Strategy & Development</li>
+                        <li>Partnership & Outreach Support</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Get Started</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>
+                            <a href="#contact" class="hover:text-white transition-colors">Free Strategy Session</a>
+                        </li>
+                        <li>
+                            <a href="mailto:villaneabe1@gmail.com" class="hover:text-white transition-colors">villaneabe1@gmail.com</a>
+                        </li>
+                        <li>Flexible Scheduling</li>
+                        <li>Remote Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Building Visions. All rights reserved. | Empowering Your Visionary Leadership!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA Button -->
+    <a href="#contact" class="floating-cta">
+        <i data-lucide="calendar" class="h-5 w-5"></i>
+        Ready to Grow? Book a Call
+        <span class="text-xs bg-white/20 px-2 py-1 rounded-full">FREE</span>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '50px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-fade-up, .animate-scale-in').forEach(el => {
+                observer.observe(el);
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+                if (rect.top >= 0 && rect.top <= windowHeight) {
+                    el.classList.add('in-view');
+                }
+            });
+
+            // FAQ functionality
+            document.querySelectorAll('.faq-question').forEach(button => {
+                button.addEventListener('click', () => {
+                    const faqItem = button.closest('.faq-item');
+                    const answer = faqItem.querySelector('.faq-answer');
+                    const chevron = button.querySelector('i[data-lucide="chevron-down"]');
+
+                    const isOpen = answer && !answer.classList.contains('hidden');
+                    document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                        if (otherAnswer && otherAnswer !== answer && !otherAnswer.classList.contains('hidden')) {
+                            otherAnswer.classList.add('hidden');
+                            const otherChevron = otherAnswer.closest('.faq-item')?.querySelector('i[data-lucide="chevron-down"]');
+                            if (otherChevron) {
+                                otherChevron.style.transform = 'rotate(0deg)';
+                            }
+                        }
+                    });
+
+                    if (answer) {
+                        if (isOpen) {
+                            answer.classList.add('hidden');
+                            if (chevron) {
+                                chevron.style.transform = 'rotate(0deg)';
+                            }
+                        } else {
+                            answer.classList.remove('hidden');
+                            if (chevron) {
+                                chevron.style.transform = 'rotate(180deg)';
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add scroll progress indicator
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: linear-gradient(135deg, #8B0000, #E57373); /* Red gradient */
+                z-index: 9999;
+                transition: width 0.25s ease;
+            `;
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+
+            // Floating CTA behavior
+            const floatingCTA = document.querySelector('.floating-cta');
+            let lastScrollTop = 0;
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                if (floatingCTA) {
+                    if (scrollTop > lastScrollTop && scrollTop > 100) {
+                        floatingCTA.style.transform = 'translateY(100px)';
+                        floatingCTA.style.opacity = '0';
+                    } else {
+                        floatingCTA.style.transform = 'translateY(0)';
+                        floatingCTA.style.opacity = '1';
+                    }
+                }
+                lastScrollTop = scrollTop;
+            });
+
+            // Scroll-activated number counter animation
+            const numberCounters = document.querySelectorAll('.result-number');
+            const animatedNumbers = new Set();
+            const animateNumber = (element) => {
+                if (animatedNumbers.has(element)) {
+                    return;
+                }
+
+                const finalValue = element.getAttribute('data-final-value');
+                const numericMatch = finalValue.match(/(\d+(\.\d+)?)/);
+                const numericTarget = numericMatch ? parseFloat(numericMatch[1]) : 0;
+
+                let current = 0;
+                const duration = 1500;
+                const step = numericTarget / (duration / 16);
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= numericTarget) {
+                        clearInterval(timer);
+                        element.textContent = finalValue;
+                        animatedNumbers.add(element);
+                    } else {
+                        if (Number.isInteger(numericTarget)) {
+                            element.textContent = Math.floor(current);
+                        } else {
+                            element.textContent = current.toFixed(0);
+                        }
+                    }
+                }, 16);
+            };
+
+            const resultsSection = document.getElementById('results');
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const numbersInView = entry.target.querySelectorAll('.result-number');
+                        numbersInView.forEach(numElement => {
+                            animateNumber(numElement);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            });
+
+            if (resultsSection) {
+                sectionObserver.observe(resultsSection);
+            }
+
+            // Infinite Testimonial Carousel functionality
+            const testimonialCarouselTrack = document.getElementById('testimonial-carousel-track');
+            let originalTestimonialCards = Array.from(testimonialCarouselTrack.querySelectorAll('.testimonial-card'));
+
+            if (testimonialCarouselTrack && originalTestimonialCards.length > 0) {
+                originalTestimonialCards.forEach(card => {
+                    testimonialCarouselTrack.appendChild(card.cloneNode(true));
+                });
+
+                const calculateAndSetAnimation = () => {
+                    let totalOriginalWidth = 0;
+                    const gap = parseFloat(window.getComputedStyle(testimonialCarouselTrack).gap);
+
+                    originalTestimonialCards.forEach(card => {
+                        totalOriginalWidth += card.offsetWidth + gap;
+                    });
+                    totalOriginalWidth -= gap;
+
+                    testimonialCarouselTrack.style.setProperty('--scroll-distance', `-${totalOriginalWidth}px`);
+                    const animationSpeed = 0.50;
+                    const duration = totalOriginalWidth / animationSpeed;
+                    testimonialCarouselTrack.style.setProperty('--animation-duration', `${duration / 1000}s`);
+
+                    testimonialCarouselTrack.addEventListener('mouseenter', () => {
+                        testimonialCarouselTrack.style.animationPlayState = 'paused';
+                    });
+                    testimonialCarouselTrack.addEventListener('mouseleave', () => {
+                        testimonialCarouselTrack.style.animationPlayState = 'running';
+                    });
+                };
+                calculateAndSetAnimation();
+                window.addEventListener('resize', calculateAndSetAnimation);
+            }
+
+            // Portfolio Carousel functionality
+            const portfolioTrack = document.getElementById('portfolio-carousel-track');
+            const portfolioSlides = Array.from(portfolioTrack.querySelectorAll('.portfolio-slide'));
+            const portfolioPrevBtn = document.getElementById('portfolio-prev-btn');
+            const portfolioNextBtn = document.getElementById('portfolio-next-btn');
+            const portfolioDotsContainer = document.getElementById('portfolio-dots');
+            let currentPortfolioSlide = 0;
+
+            const updatePortfolioCarousel = () => {
+                const offset = -currentPortfolioSlide * 100;
+                portfolioTrack.style.transform = `translateX(${offset}%)`;
+
+                Array.from(portfolioDotsContainer.children).forEach((dot, index) => {
+                    if (index === currentPortfolioSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            };
+
+            portfolioNextBtn.addEventListener('click', () => {
+                currentPortfolioSlide = (currentPortfolioSlide + 1) % portfolioSlides.length;
+                updatePortfolioCarousel();
+            });
+
+            portfolioPrevBtn.addEventListener('click', () => {
+                currentPortfolioSlide = (currentPortfolioSlide - 1 + portfolioSlides.length) % portfolioSlides.length;
+                updatePortfolioCarousel();
+            });
+
+            portfolioDotsContainer.innerHTML = '';
+            portfolioSlides.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('portfolio-dot');
+                dot.dataset.slideIndex = index;
+                dot.addEventListener('click', (event) => {
+                    currentPortfolioSlide = parseInt(event.target.dataset.slideIndex);
+                    updatePortfolioCarousel();
+                });
+                portfolioDotsContainer.appendChild(dot);
+            });
+
+            updatePortfolioCarousel();
+        });
+    </script>
+</body>
+</html>
